@@ -1,8 +1,8 @@
 {
-  "policyVersion": "0.1-draft",
-  "effectiveDate": "2026-11-01",
+  "policyVersion": "0.3",
+  "effectiveDate": "2026-12-05",
   "sha256": {
-    "privacy": "902fb3198290289033a37509c7cc44ce4d5711d8ac1568a355c195ad62a53e9b",
-    "terms": "cf3ccae7e21d8b6cba22ee84a44324134bbe80b5fdc032a5838f4d8a8f2a580b"
+    "privacy": "c1d5202a774ac25b7403613bae76f456a894b24851a0519941aac79382310e14",
+    "terms": "f6a9eee4d37f123d74b8d807221eef3dd642bfeddfbb00e5fb4df0d019fe2bdf"
   }
 }

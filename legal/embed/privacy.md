@@ -10,7 +10,7 @@ habitGate: Level up system is operated by Monarch Labs, Uttar Pradesh, India. Co
 - Profile: your hunter name, class archetype, rank and level, with a sigil or emblem as your avatar. If you choose a photo as your avatar it is processed on your device and stays on your device — photo avatars are not uploaded to our servers.
 
 **Information created by using the app**
-- Quests, dungeon raids and check-ins, XP, levels and streaks, stats, sprint sessions, skill arcs, achievements, owned items, coin transactions, settings, a cloud backup of your progress, loot boxes, and purchase-entitlement records.
+- Quests, dungeon raids and check-ins, XP, levels and streaks, stats, sprint sessions, skill arcs and their training sessions, companion bonds, achievements, owned items and their item-history events (purchases and uses), coin transactions, settings, an encrypted cloud backup of your progress, loot boxes, and purchase-entitlement records. When you calibrate your training in the app, the resulting training profile also syncs: the self-reported body-scan flags you set (for example knee, back or shoulder care), your honest baseline exercise numbers and your chosen rest days.
 
 **Device and technical information**
 - App version, platform, operating-system version and a device identifier are attached only to bug reports you choose to send. The app bundles no usage analytics. Crash reports are used only in builds configured with a crash-reporting DSN.
@@ -36,13 +36,14 @@ To run the app and sync your progress, provide rewards and features, fix bugs, k
 
 ## Service providers and sharing
 - **Supabase**: authentication and database hosting. Data is hosted on Supabase's managed infrastructure; the hosting region is determined by Supabase and depends on server availability. All data is encrypted at rest, so we cannot read the contents of your stored data.
+- **Cloudflare**: transport and encrypted storage for premium cloud backups. Backup snapshots are AES-GCM-encrypted with a key derived for your account before they are stored, so nothing sits in storage as plaintext, and every request is authenticated with your Supabase session — the service can only read or delete the backup objects that belong to your own account.
 - **Google**: Google Play billing — payments are completed in Google Play, never in the app.
-- **RevenueCat**: subscription and purchase-entitlement processing; its webhooks reach a Supabase Edge Function. **Sentry**: crash reporting, only in builds configured with a DSN. No other third-party online service receives your data — the app's remaining dependencies are client-side libraries that run on your device and make no network requests of their own.
+- **RevenueCat**: subscription and purchase-entitlement processing; its webhooks reach a Supabase Edge Function. **Sentry**: crash reporting, only in builds configured with a DSN. Apart from the providers listed above, no other third-party online service receives your data — the app's remaining dependencies are client-side libraries that run on your device and make no network requests of their own.
 
 We may disclose data if legally required, or in a business transfer. We do not sell personal data and do not share it for advertising.
 
 ## Retention
-We keep your data while your account exists. When you delete your account we delete your profile and app data (see [Delete your account](/delete-account/)). Backups may keep copies for up to 30 days and security logs for up to 90 days. Purchase and billing records required by law or fraud prevention may be kept for up to 1 year.
+We keep your data while your account exists. When you delete your account we delete your profile and app data (see [Delete your account](/delete-account/)). Encrypted cloud backups are kept while your account exists; when you delete your account the backup is purged FIRST, before the account itself is removed — there is no automatic expiry. Security logs are kept for up to 90 days. Purchase and billing records required by law or fraud prevention may be kept for up to 1 year.
 
 ## Your rights and choices
 You can ask to access, correct, export or delete your data, to object to processing, or to withdraw consent. You can also export your progress yourself from the app (Stats → export; available to Premium users). Delete in the app (Settings -> Data & Account -> Delete Account) or see [Delete your account](/delete-account/). Email monarchlabsapps@gmail.com; we reply within 30 days.
@@ -58,7 +59,7 @@ You can ask to access, correct, export or delete your data, to object to process
 habitGate: Level up system is not directed to children under 13. We do not knowingly collect their data. If you believe a child has given us data, email monarchlabsapps@gmail.com and we will remove it.
 
 ## Security
-We use reasonable technical and organisational measures, including encrypted connections. No system is perfectly secure and we cannot guarantee absolute security.
+We use reasonable technical and organisational measures, including encrypted connections. Cloud backups are AES-GCM-encrypted with a per-account key before they are stored. No system is perfectly secure and we cannot guarantee absolute security.
 
 ## Changes to this policy
 We will update the date and version above, and notify you in the app for material changes.
@@ -67,4 +68,6 @@ We will update the date and version above, and notify you in the app for materia
 Monarch Labs, monarchlabsapps@gmail.com
 
 ## Version history
+- 0.3, effective 2026-12-05: the synced training profile (self-reported body-scan flags, exercise baselines, rest days) and item-history events added to the data list; the deletion order clarified — the encrypted cloud backup is purged first, then the account (app version 1.2.0).
+- 0.2-draft, effective 2026-11-15: cloud backup moved to an encrypted Cloudflare transport that is purged when you delete your account; Rain ambience became a Premium feature; companion bonds added to the data list.
 - 0.1-draft, effective 2026-11-01: draft.

@@ -10,7 +10,7 @@
 </ul>
 <p><strong>Information created by using the app</strong></p>
 <ul>
-<li>Quests, dungeon raids and check-ins, XP, levels and streaks, stats, sprint sessions, skill arcs, achievements, owned items, coin transactions, settings, a cloud backup of your progress, loot boxes, and purchase-entitlement records.</li>
+<li>Quests, dungeon raids and check-ins, XP, levels and streaks, stats, sprint sessions, skill arcs and their training sessions, companion bonds, achievements, owned items and their item-history events (purchases and uses), coin transactions, settings, an encrypted cloud backup of your progress, loot boxes, and purchase-entitlement records. When you calibrate your training in the app, the resulting training profile also syncs: the self-reported body-scan flags you set (for example knee, back or shoulder care), your honest baseline exercise numbers and your chosen rest days.</li>
 </ul>
 <p><strong>Device and technical information</strong></p>
 <ul>
@@ -39,12 +39,13 @@
 <h2 id="service-providers-and-sharing">Service providers and sharing</h2>
 <ul>
 <li><strong>Supabase</strong>: authentication and database hosting. Data is hosted on Supabase's managed infrastructure; the hosting region is determined by Supabase and depends on server availability. All data is encrypted at rest, so we cannot read the contents of your stored data.</li>
+<li><strong>Cloudflare</strong>: transport and encrypted storage for premium cloud backups. Backup snapshots are AES-GCM-encrypted with a key derived for your account before they are stored, so nothing sits in storage as plaintext, and every request is authenticated with your Supabase session — the service can only read or delete the backup objects that belong to your own account.</li>
 <li><strong>Google</strong>: Google Play billing — payments are completed in Google Play, never in the app.</li>
-<li><strong>RevenueCat</strong>: subscription and purchase-entitlement processing; its webhooks reach a Supabase Edge Function. <strong>Sentry</strong>: crash reporting, only in builds configured with a DSN. No other third-party online service receives your data — the app's remaining dependencies are client-side libraries that run on your device and make no network requests of their own.</li>
+<li><strong>RevenueCat</strong>: subscription and purchase-entitlement processing; its webhooks reach a Supabase Edge Function. <strong>Sentry</strong>: crash reporting, only in builds configured with a DSN. Apart from the providers listed above, no other third-party online service receives your data — the app's remaining dependencies are client-side libraries that run on your device and make no network requests of their own.</li>
 </ul>
 <p>We may disclose data if legally required, or in a business transfer. We do not sell personal data and do not share it for advertising.</p>
 <h2 id="retention">Retention</h2>
-<p>We keep your data while your account exists. When you delete your account we delete your profile and app data (see <a href="/delete-account/">Delete your account</a>). Backups may keep copies for up to 30 days and security logs for up to 90 days. Purchase and billing records required by law or fraud prevention may be kept for up to 1 year.</p>
+<p>We keep your data while your account exists. When you delete your account we delete your profile and app data (see <a href="/delete-account/">Delete your account</a>). Encrypted cloud backups are kept while your account exists; when you delete your account the backup is purged FIRST, before the account itself is removed — there is no automatic expiry. Security logs are kept for up to 90 days. Purchase and billing records required by law or fraud prevention may be kept for up to 1 year.</p>
 <h2 id="your-rights-and-choices">Your rights and choices</h2>
 <p>You can ask to access, correct, export or delete your data, to object to processing, or to withdraw consent. You can also export your progress yourself from the app (Stats → export; available to Premium users). Delete in the app (Settings -&gt; Data &amp; Account -&gt; Delete Account) or see <a href="/delete-account/">Delete your account</a>. Email monarchlabsapps@gmail.com; we reply within 30 days.</p>
 <h2 id="regional-notices">Regional notices</h2>
@@ -54,12 +55,14 @@
 <h2 id="children">Children</h2>
 <p>habitGate: Level up system is not directed to children under 13. We do not knowingly collect their data. If you believe a child has given us data, email monarchlabsapps@gmail.com and we will remove it.</p>
 <h2 id="security">Security</h2>
-<p>We use reasonable technical and organisational measures, including encrypted connections. No system is perfectly secure and we cannot guarantee absolute security.</p>
+<p>We use reasonable technical and organisational measures, including encrypted connections. Cloud backups are AES-GCM-encrypted with a per-account key before they are stored. No system is perfectly secure and we cannot guarantee absolute security.</p>
 <h2 id="changes-to-this-policy">Changes to this policy</h2>
 <p>We will update the date and version above, and notify you in the app for material changes.</p>
 <h2 id="contact">Contact</h2>
 <p>Monarch Labs, monarchlabsapps@gmail.com</p>
 <h2 id="version-history">Version history</h2>
 <ul>
+<li>0.3, effective 2026-12-05: the synced training profile (self-reported body-scan flags, exercise baselines, rest days) and item-history events added to the data list; the deletion order clarified — the encrypted cloud backup is purged first, then the account (app version 1.2.0).</li>
+<li>0.2-draft, effective 2026-11-15: cloud backup moved to an encrypted Cloudflare transport that is purged when you delete your account; Rain ambience became a Premium feature; companion bonds added to the data list.</li>
 <li>0.1-draft, effective 2026-11-01: draft.</li>
 </ul></div>

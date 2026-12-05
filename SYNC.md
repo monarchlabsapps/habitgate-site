@@ -11,6 +11,11 @@ copies.
    step and no second place to edit.**
 
 ## The app side
+- Since 2026-11-14 the app's cloud backup runs through `habitgate-backup-worker/`
+  (Cloudflare Worker + R2) — Cloudflare is therefore named as a processor on this
+  site (privacy, terms) and the old 30-day backup-retention claim is gone:
+  backups persist until account deletion, which purges them first (Worker README:
+  explicit DELETE only, no auto-purge).
 - `solo-leveling-dashboard/lib/legal-external.ts` holds `LEGAL_BASE_URL` — set
   to **https://habitgate.pages.dev** since 2026-10-24, so the Settings footer
   and the paywall footer open `<site>/privacy/`, `<site>/terms/` and
@@ -40,15 +45,12 @@ The parity check still works: `node build.js --check privacy=<app copy of
 privacy.md> terms=<app copy of terms.md>` prints both sha256 values and exits
 non-zero on mismatch (`legal/policy-version.json` holds the hashes). The
 app-side paths are `solo-leveling-dashboard/docs/legal/privacy-policy.md` and
-`.../terms.md`. Current state: **MISMATCH, intentional** — the app still
-carries its own earlier drafts (effective 2026-09-10/29) rather than
-byte-copies of these pages. Reason: these pages still carry the owner-decision
-CONFIRM items (see PLACEHOLDERS.md) that the app's fallback viewer would
-render as literal text, so copying now would ship placeholder noise offline.
-The app-side drafts were instead corrected on 2026-10-21 so their **substance**
-matches (no avatar upload, bug reports cascade with the account, type-DELETE +
-password confirmation). Byte-copy the pages after the last CONFIRM item
-resolves — with the site live this is cosmetic, since the app opens these
+`.../terms.md`. Current state: **OK (byte-copied 2026-11-15)** — the last
+CONFIRM item resolved 2026-10-22, so the app's fallback copies are now
+byte-copies of `legal/embed/*.md` (privacy and terms; parity check passes),
+which also retired their stale claims (Vercel analytics, the pre-Worker
+backup story). From here, re-copy the embeds and re-run the check on every
+page change — with the site live this is cosmetic, since the app opens these
 pages directly and the fallback only shows with no network.
 
 **Suggestion only (not implemented):** record accepted version, and ask again

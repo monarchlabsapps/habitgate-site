@@ -35,6 +35,17 @@ Status: 1–5 **FIXED in code** (1–2 by `supabase/migrations/0055_deletion_com
 5. **The app's bundled Privacy Policy contradicts the code (drift).** **FIXED (2026-10-21)** — `docs/legal/privacy-policy.md` (and terms/data-safety) now state the truth: photo avatars are 256 px on-device data URLs, nothing is ever uploaded, the only avatar data that leaves the device is a sigil id. The bundle now also covers bug reports being deleted with the account.
 6. **`site.config.json` `supabaseRegion` is not a region.** ~~It reads `Dadri, UttarPradesh` — not a Supabase region, and not derivable from the repo (only the project ref `rmtjryfryscfrynfffraf` is in code).~~ **RESOLVED 2026-10-22**: the owner confirmed the hosting region is whatever Supabase allocates by availability (and that all data is encrypted at rest, unreadable to us), so the key was removed from `site.config.json` and privacy.md describes hosting in prose.
 
-Parity check (`node build.js --check privacy=<app copy> terms=<app copy>`) currently **MISMATCH, intentional**: the app's `docs/legal/*.md` are older drafts, not byte-copies of these pages. Substance now matches; byte-copy after the last CONFIRM item resolves. Moot in practice since `LEGAL_BASE_URL` is now set — the app opens these pages directly and the bundled viewer is only the offline fallback (see SYNC.md).
+Parity check (`node build.js --check privacy=<app copy> terms=<app copy>`) now passes: the app's `docs/legal/privacy-policy.md` and `terms.md` were **byte-copied from `legal/embed/` on 2026-11-15** once the last CONFIRM item was resolved, so the offline fallback no longer carries the older drafts (or their stale Vercel/pre-Worker claims). Keep the embeds and the app copies in lockstep from here — re-copy and re-run the check on every page change (see SYNC.md).
 
 Before launch, re-run the deletion audit: verify the in-app deletion removes auth user, profile, related rows, and (after 0055 is deployed) the caller's bug reports. If any is missed, that is a bug: fix it, and keep the delete page from claiming it.
+
+## Sync 2026-11-15 — the app moved, the pages followed
+Aligned every page with app commits through 2026-11-14 (`fix/responsive-layout`):
+- **Cloud backup now runs through the Cloudflare Worker** (`habitgate-backup-worker/`, R2 snapshots, AES-GCM per-uid keys, premium-gated upload/download, explicit-DELETE-only — no reaper). Cloudflare is listed as a processor in privacy + terms; the false "backups expire after 30 days" lines are gone (`backupRetentionDays` removed from `site.config.json` — there is no auto-expiry; purge happens in the delete flow).
+- **Account deletion purges backups first** (ungated, retry-or-continue sheet — copy mirrors the app's own purge sheet). delete-account.md documents the new step 3.
+- **Rain ambience is Premium** since 2026-11-12 (app copy `docs/legal/subscriptions.md` was refreshed then; site subscriptions.md now matches: four extra soundscapes, Forest free).
+- **Companions** (2026-11-07, six companions, capped bond perks, `users.store_state` mirror) added to privacy's collected-data list + a support FAQ; automatic-backup behaviour and a companions FAQ added to support.
+- `policyVersion` 0.1-draft → 0.2-draft, `effectiveDate` → 2026-11-15; version history entry added.
+- Homepage: card copy updated, one "also inside" feature line added; screenshots unchanged (owner decision — copy-only refresh).
+
+Still open (unchanged): byte-copying `legal/embed/*.md` into the app's `docs/legal/` fallbacks — **done 2026-11-15, parity OK**; subscriptions pillar 1 and the app's `/account-deletion` page were substance-synced in the same pass (purge-first deletion flow, automatic-backup wording).

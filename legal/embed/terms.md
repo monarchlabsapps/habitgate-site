@@ -26,7 +26,7 @@ Do not cheat, exploit bugs, automate use, reverse engineer the app, harass other
 The app, artwork, characters, names and logos belong to Monarch Labs or its licensors. Open-source licence information for the app is available under Settings -> About -> Open-Source Licenses, which opens the project's licence page.
 
 ## Third-party services
-The app relies on Google Play, Supabase and RevenueCat (subscription and entitlement processing), and, in builds configured for it, Sentry for crash reporting. No other third-party online service is called by the app — the rest of its dependencies are client-side libraries that run entirely on your device. Their terms apply to their services.
+The app relies on Google Play, Supabase and RevenueCat (subscription and entitlement processing), Cloudflare (transport and encrypted storage for premium cloud backups), and, in builds configured for it, Sentry for crash reporting. No other third-party online service is called by the app — the rest of its dependencies are client-side libraries that run entirely on your device. Their terms apply to their services.
 
 ## Disclaimers and limitation of liability
 The app is provided "as is" and "as available". To the extent permitted by law, we are not liable for indirect or consequential losses, and our total liability is limited to the amount you paid to us in the past twelve months or for damages arising from your use of the app. Nothing limits rights you have under mandatory consumer law.
@@ -43,4 +43,4 @@ These Terms are governed by the laws of India. DISCLAIMER: Consumer rights in th
 ## Contact
 Monarch Labs, monarchlabsapps@gmail.com
 
-Effective 2026-11-01, version 0.1-draft.
+Effective 2026-12-05, version 0.3.

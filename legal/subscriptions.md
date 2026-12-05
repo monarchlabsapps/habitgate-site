@@ -7,10 +7,10 @@
 ## What Premium includes
 One subscription ("{{appName}} Premium") with four benefits:
 
-- **Cloud Backup and Sync** — multi-device sync and restore on a new phone. Without Premium, progress is stored on your device only.
+- **Cloud Backup and Sync** — automatic backups of your progress (daily when you open the app after making progress, after a completed quest, and when you return to the app) plus multi-device sync and restore on a new phone. Without Premium, progress is stored on your device only; restoring an existing backup stays available to everyone.
 - **Premium cosmetics** — a fixed set of exclusive skins, titles and avatar cosmetics. Cosmetic only; there are no XP or stat multipliers.
 - **Advanced insights** — deeper statistics: XP trend analytics, the activity heatmap and data export.
-- **Sprint ambience** — three extra focus-session soundscapes: Ocean, Dungeon hum and Flute. Rain and Forest stay free.
+- **Sprint ambience** — four extra focus-session soundscapes: Rain, Ocean, Dungeon hum and Flute. The Forest soundscapes stay free.
 
 ## Pricing
 
