@@ -16,6 +16,7 @@ Your authentication record, and with it your profile (hunter name, avatar, rank,
 ## What may be kept
 - Purchase and billing records required by law or fraud prevention — kept for up to 1 year.
 - Security logs ({{logRetentionDays}} days).
+- Diagnostic and bug-report events already sent to Sentry are not deletable individually: Sentry retains them for up to 90 days from collection, after which they are gone. They are not linked back to your account after deletion.
 - In the rare case the backup deletion in step 3 could not be completed and you chose to continue, the encrypted backup snapshot remains in backup storage.
 
 These are not used for any other purpose.
