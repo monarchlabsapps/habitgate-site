@@ -18,8 +18,8 @@ Settings/paywall footers already open these pages):
 | Avatar photo | **No** — photos stay on the device (`lib/avatar.ts:6-12`) | No | N/A | N/A | N/A | N/A |
 | App activity (quests, raids/check-ins, XP, streaks, stats, sprints, items, coins, settings, cloud backup) | Yes | No | No (for sync; guest mode transmits nothing) | App functionality | Yes | Yes (full cascade on delete) |
 | Purchase status (product, dates, expiry via Google Play/RevenueCat) | Yes | No (RevenueCat + Google as processors) | No | App functionality | Yes | Partly (our rows cascade; Google/RevenueCat keep their own records) |
-| Bug-report content (message, app version, platform, OS, device id) | Yes, only when the user sends one | No | Yes | App functionality | Yes | Yes — cascades with the account once migration 0055 is deployed |
-| Crash logs / diagnostics (Sentry) | [[CONFIRM: is a Sentry DSN set in production builds?]] | [[CONFIRM: Sentry as processor?]] | No (sent automatically when enabled) | App functionality (crash fixes) | Yes | [[CONFIRM]] |
+| Bug-report content (message, app version, platform, OS, device id, user id) | Yes, only when the user sends one | **Yes — Supabase (DB row) + Sentry (mirror) as processors** (the report text is mirrored to Sentry since build 1.2.1 / F124, 2026-12-09) | Yes | App functionality | Yes | DB copies cascade with the account (0055, applied); Sentry's copy ages out within 90 days |
+| Crash logs / diagnostics (Sentry) | **Yes** — the DSN is configured in shipped builds (key verified in `.env.local` 2026-12-09; envelope POST device-verified 2026-12-09) | **Yes — Sentry (Functional Software, Inc.) as processor** (privacy 0.4 names it; IP-derived geo, 90-day retention) | No (sent automatically) | App functionality (crash fixes) | Yes | No — event data ages out of Sentry within 90 days; not linked back after account deletion |
 
 Not collected (leave unchecked): location, contacts, microphone, camera permission, photos other than the on-device avatar, health/fitness sensor data, advertising ID, usage/analytical data (no analytics SDK in the APK).
 

@@ -6,7 +6,7 @@
 <script>try{var t=localStorage.getItem('hg-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="/css/styles.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="logo" href="/">habitGate: Level up system</a><nav aria-label="Main"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav><span id="theme"></span></div></header>
-<main id="main"><div class="wrap"><div class="layout"><details class="toc" open><summary>Contents</summary><a href="#who-we-are">Who we are</a><a href="#information-we-collect">Information we collect</a><a href="#permissions-the-app-requests">Permissions the app requests</a><a href="#how-we-use-information">How we use information</a><a href="#legal-bases-eea-and-uk-users">Legal bases (EEA and UK users)</a><a href="#service-providers-and-sharing">Service providers and sharing</a><a href="#retention">Retention</a><a href="#your-rights-and-choices">Your rights and choices</a><a href="#regional-notices">Regional notices</a><a href="#children">Children</a><a href="#security">Security</a><a href="#changes-to-this-policy">Changes to this policy</a><a href="#contact">Contact</a><a href="#version-history">Version history</a></details><article class="doc"><h1>Privacy Policy</h1><p class="meta">Last updated: 2026-12-05 · Version 0.3</p>
+<main id="main"><div class="wrap"><div class="layout"><details class="toc" open><summary>Contents</summary><a href="#who-we-are">Who we are</a><a href="#information-we-collect">Information we collect</a><a href="#permissions-the-app-requests">Permissions the app requests</a><a href="#how-we-use-information">How we use information</a><a href="#legal-bases-eea-and-uk-users">Legal bases (EEA and UK users)</a><a href="#service-providers-and-sharing">Service providers and sharing</a><a href="#retention">Retention</a><a href="#your-rights-and-choices">Your rights and choices</a><a href="#regional-notices">Regional notices</a><a href="#children">Children</a><a href="#security">Security</a><a href="#changes-to-this-policy">Changes to this policy</a><a href="#contact">Contact</a><a href="#version-history">Version history</a></details><article class="doc"><h1>Privacy Policy</h1><p class="meta">Last updated: 2026-12-09 · Version 0.4</p>
 <blockquote><p><strong>The short version:</strong> habitGate: Level up system stores the account and progress data needed to run the app. We do not sell your personal data. You can delete your account and data at any time: see <a href="/delete-account/">Delete your account</a>.</p></blockquote>
 <h2 id="who-we-are">Who we are</h2>
 <p>habitGate: Level up system is operated by Monarch Labs, Uttar Pradesh, India. Contact: monarchlabsapps@gmail.com.</p>
@@ -15,6 +15,7 @@
 <ul>
 <li>Account details: your email address and a password. Authentication is handled by Supabase Authentication, which stores only the credential hash — we never store your password in readable form. The app also shows Google and Apple sign-in buttons, but <strong>neither provider is currently enabled</strong>: sign-in today is email and password only, and no email-confirmation step is required — you can use your account as soon as you sign up. We will update this policy when a provider is switched on.</li>
 <li>Profile: your hunter name, class archetype, rank and level, with a sigil or emblem as your avatar. If you choose a photo as your avatar it is processed on your device and stays on your device — photo avatars are not uploaded to our servers.</li>
+<li>Bug reports: the text you write in the app's Report a Bug form (up to 2000 characters). It is stored in our database and mirrored to Sentry so we can act on it (see Service providers).</li>
 </ul>
 <p><strong>Information created by using the app</strong></p>
 <ul>
@@ -22,7 +23,7 @@
 </ul>
 <p><strong>Device and technical information</strong></p>
 <ul>
-<li>App version, platform, operating-system version and a device identifier are attached only to bug reports you choose to send. The app bundles no usage analytics. Crash reports are used only in builds configured with a crash-reporting DSN.</li>
+<li>App version, platform, operating-system version and a device identifier are attached only to bug reports you choose to send. The app bundles no usage analytics. Crash and diagnostic reports are sent to Sentry: device model, OS version, app version and the app's own log breadcrumbs, captured when something breaks.</li>
 </ul>
 <p><strong>Purchase information</strong></p>
 <ul>
@@ -35,7 +36,7 @@
 <li>Other: internet access and network-state access to sync your progress; from its notification library, permission to post notifications, keep the device awake during a sprint, reschedule after a reboot, and schedule exact alarms. The app requests no location, microphone, contacts or advertising identifier, and contains no advertising SDK.</li>
 </ul>
 <h2 id="how-we-use-information">How we use information</h2>
-<p>To run the app and sync your progress, provide rewards and features, fix bugs, keep accounts secure, answer support requests and meet legal obligations. The app contains no analytics SDK — nothing about your in-app usage is measured by a third party. Crash reports, where enabled, are used only to diagnose crashes.</p>
+<p>To run the app and sync your progress, provide rewards and features, fix bugs, keep accounts secure, answer support requests and meet legal obligations. The app contains no analytics SDK — nothing about your in-app usage is measured by a third party. Crash reports and the bug reports you submit are used only to diagnose and fix problems.</p>
 <h2 id="legal-bases-eea-and-uk-users">Legal bases (EEA and UK users)</h2>
 <div class="tw"><table>
 <tr><th>Purpose</th><th>Legal basis</th></tr>
@@ -49,11 +50,12 @@
 <li><strong>Supabase</strong>: authentication and database hosting. Data is hosted on Supabase's managed infrastructure; the hosting region is determined by Supabase and depends on server availability. All data is encrypted at rest, so we cannot read the contents of your stored data.</li>
 <li><strong>Cloudflare</strong>: transport and encrypted storage for premium cloud backups. Backup snapshots are AES-GCM-encrypted with a key derived for your account before they are stored, so nothing sits in storage as plaintext, and every request is authenticated with your Supabase session — the service can only read or delete the backup objects that belong to your own account.</li>
 <li><strong>Google</strong>: Google Play billing — payments are completed in Google Play, never in the app.</li>
-<li><strong>RevenueCat</strong>: subscription and purchase-entitlement processing; its webhooks reach a Supabase Edge Function. <strong>Sentry</strong>: crash reporting, only in builds configured with a DSN. Apart from the providers listed above, no other third-party online service receives your data — the app's remaining dependencies are client-side libraries that run on your device and make no network requests of their own.</li>
+<li><strong>RevenueCat</strong>: subscription and purchase-entitlement processing; its webhooks reach a Supabase Edge Function.</li>
+<li><strong>Sentry (Functional Software, Inc.)</strong>: crash reporting and bug-report mirroring, active in shipped builds. Diagnostic events (device model, OS version, app version, log breadcrumbs) are sent automatically when something breaks; a bug report you submit carries the text you wrote, your account id — or a random device id if you are not signed in — and the IP address, from which Sentry derives an approximate country or city. Sentry deletes event data after 90 days; account deletion removes our database copies while Sentry's own copy ages out on the same schedule (see <a href="/delete-account/">Delete your account</a>). Sentry's privacy policy: <a href="https://sentry.io/privacy/">sentry.io/privacy</a>. Apart from the providers listed above, no other third-party online service receives your data — the app's remaining dependencies are client-side libraries that run on your device and make no network requests of their own.</li>
 </ul>
 <p>We may disclose data if legally required, or in a business transfer. We do not sell personal data and do not share it for advertising.</p>
 <h2 id="retention">Retention</h2>
-<p>We keep your data while your account exists. When you delete your account we delete your profile and app data (see <a href="/delete-account/">Delete your account</a>). Encrypted cloud backups are kept while your account exists; when you delete your account the backup is purged FIRST, before the account itself is removed — there is no automatic expiry. Security logs are kept for up to 90 days. Purchase and billing records required by law or fraud prevention may be kept for up to 1 year.</p>
+<p>We keep your data while your account exists. When you delete your account we delete your profile and app data (see <a href="/delete-account/">Delete your account</a>). Encrypted cloud backups are kept while your account exists; when you delete your account the backup is purged FIRST, before the account itself is removed — there is no automatic expiry. Security logs are kept for up to 90 days. Purchase and billing records required by law or fraud prevention may be kept for up to 1 year. Diagnostic and bug-report events in Sentry are kept for up to 90 days.</p>
 <h2 id="your-rights-and-choices">Your rights and choices</h2>
 <p>You can ask to access, correct, export or delete your data, to object to processing, or to withdraw consent. You can also export your progress yourself from the app (Stats → export; available to Premium users). Delete in the app (Settings -&gt; Data &amp; Account -&gt; Delete Account) or see <a href="/delete-account/">Delete your account</a>. Email monarchlabsapps@gmail.com; we reply within 30 days.</p>
 <h2 id="regional-notices">Regional notices</h2>
@@ -70,6 +72,7 @@
 <p>Monarch Labs, monarchlabsapps@gmail.com</p>
 <h2 id="version-history">Version history</h2>
 <ul>
+<li>0.4, effective 2026-12-09: crash reporting and the bug-report mirror described as live (Sentry, active in shipped builds — device/diagnostic data, the text you submit in a bug report, your account or device id, an IP-derived approximate country or city, 90-day event retention); the deletion page and the Play Console data-safety checklist updated to match.</li>
 <li>0.3, effective 2026-12-05: the synced training profile (self-reported body-scan flags, exercise baselines, rest days) and item-history events added to the data list; the deletion order clarified — the encrypted cloud backup is purged first, then the account (app version 1.2.0).</li>
 <li>0.2-draft, effective 2026-11-15: cloud backup moved to an encrypted Cloudflare transport that is purged when you delete your account; Rain ambience became a Premium feature; companion bonds added to the data list.</li>
 <li>0.1-draft, effective 2026-11-01: draft.</li>

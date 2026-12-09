@@ -43,4 +43,4 @@ These Terms are governed by the laws of India. DISCLAIMER: Consumer rights in th
 ## Contact
 Monarch Labs, monarchlabsapps@gmail.com
 
-Effective 2026-12-05, version 0.3.
+Effective 2026-12-09, version 0.4.
