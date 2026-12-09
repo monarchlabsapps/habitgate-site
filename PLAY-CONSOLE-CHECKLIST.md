@@ -23,5 +23,53 @@ Settings/paywall footers already open these pages):
 
 Not collected (leave unchecked): location, contacts, microphone, camera permission, photos other than the on-device avatar, health/fitness sensor data, advertising ID, usage/analytical data (no analytics SDK in the APK).
 
+## Data safety form walkthrough (2026-12-09 — answers for the CURRENT console, privacy 0.4)
+
+The form is console-UI only (no API — verified: the repo `gplay` CLI has no
+data-safety command). Console path: **App content → Data safety → Manage**.
+Play's "Shared" definition EXCLUDES service providers/processors acting on the
+developer's behalf when disclosed in the privacy policy (0.4 names Supabase,
+Cloudflare, RevenueCat, Sentry, Google) — so **every row answers Shared = No**;
+the "Yes" in the table above is the cautious internal note, not the form answer.
+
+**Overview questions:**
+1. "Does your app collect or share any of the required user data types?" → **Yes**
+2. "Is all of the user data collected by your app encrypted in transit?" → **Yes**
+3. "Do you provide a way for users to request that their data is deleted?" → **Yes**
+   (deletion URL: `https://habitgate.pages.dev/delete-account/`)
+
+**Data types to CHECK on the grid:**
+| Section | Type | Collected | Shared | Ephemeral | Optional? | Purpose |
+|---|---|---|---|---|---|---|
+| Personal info | Email address | Yes | No | No | No | Account management |
+| Personal info | User IDs | Yes | No | No | No | Account management, App functionality |
+| Personal info | Device or other IDs | Yes | No | No | No | App functionality (bug/crash reports) |
+| Financial info | Purchase history | Yes | No | No | No | App functionality |
+| App activity | In-app actions | Yes | No | No | No | App functionality |
+| App activity | Other user-generated content | Yes | No | No | **Yes** (only when a bug report is sent) | App functionality |
+| App info and performance | Crash logs | Yes | No | No | No | App functionality |
+| App info and performance | Diagnostics | Yes | No | No | No | App functionality |
+
+Everything else on the grid stays UNCHECKED: Name, Address, Phone, other
+Personal info; User payment info, Credit score; Health & fitness; Messages;
+Photos & Videos (avatar photos never leave the device); Audio; In-app search
+history, Installed apps; Web browsing; Files & docs (the cloud backup is an
+encrypted app-data blob under App activity); Calendar; Contacts; Location;
+Advertising IDs.
+
+**Notes:**
+- Hunter name/sigil: part of "In-app actions" app-data sync, not a separate
+  form type (it is account content, covered by User IDs/In-app actions rows).
+- Crash logs/Diagnostics are automatic (Sentry, 90-day retention, IP-derived
+  geo); "Other user-generated content" is the bug-report text (≤2000 chars,
+  only when the user sends one; DB copy cascades on account deletion, Sentry's
+  copy ages out).
+- Deletion: in-app (Settings → Data & Account → Delete Account, typed DELETE)
+  + the web URL above; bug-report DB rows cascade (migration 0055, applied).
+- Independent of Data safety: **App content → Account deletion** also wants the
+  same deletion URL — set both if either is blank.
+- After the form is submitted, the store listing's privacy-policy field stays
+  `https://habitgate.pages.dev/privacy/` (it already is — verify while there).
+
 ## Pre-submission tests
 Open all five URLs in a private window with JavaScript off; confirm no login, no PDF, no third-party requests; both themes; print preview; Lighthouse mobile 95+; send a test deletion email; `node build.js --strict` passes.
